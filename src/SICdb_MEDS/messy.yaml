@@ -569,22 +569,35 @@ medication:
   # `MEDICATION_ADMINISTRATION//END//<DrugID>`, the spelling the MEDS ETLs move to for the two ends of
   # an interval (alignEHR#53); swap START for END to pair them. The family says these are charted
   # administrations: `MEDICATION//START` is an order or prescription in the other ETLs.
+  #
+  # The amount is the END's value. SICdb documents Amount as the "full amount given regardless of
+  # time" of an entry, and "each change of a continuous application will end the current entry and
+  # create a new one", so a continuous entry's Amount is its rate times its length (within 1% for
+  # every continuous row of the full 1.0.8 release) and is known only at OffsetDrugEnd, the next
+  # change, pause or stop. On the START it would tell a prediction made while the entry runs when
+  # the entry would end. The START keeps its time and IsSingleDose, and the rate is MEDICATION_RATE
+  # at the start, as MIMIC_IV_MEDS puts inputevents.rate on INFUSION//START and amount on
+  # INFUSION//END. A bolus ends 60 seconds after its start ("a single dose is set to 60 second
+  # admission time"), so its amount arrives 60 seconds later; SICdb times drugs to +/- 5-15 minutes.
+  # Without a value, a START differs from another only by subject, case, time, DrugID and
+  # IsSingleDose (MEDS-Extract merges identical events); no two emitting rows of 1.0.8 share all
+  # five.
   administration:
     code: 'f"MEDICATION_ADMINISTRATION//START//{$DrugID}" if $Amount > 0'
     time: $_t
-    numeric_value: $Amount
     icustay_id: $CaseID
     IsSingleDose: $IsSingleDose
     _metadata:
       d_references:
         DrugID: $ReferenceGlobalID
         description: $ReferenceValue
-        unit: $ReferenceUnit
         category: $ReferenceName
   medication_end:
     code: 'f"MEDICATION_ADMINISTRATION//END//{$DrugID}" if $Amount > 0'
     time: $_tend
+    numeric_value: $Amount
     icustay_id: $CaseID
+    IsSingleDose: $IsSingleDose
     EventID: $id
     _metadata:
       d_references:

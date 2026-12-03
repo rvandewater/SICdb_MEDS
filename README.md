@@ -110,8 +110,9 @@ fall before the ICU admission itself.
 [UCUM](https://ucum.org/) by suMEDS's `sumeds_normalize_units` stage (`mg/dl` becomes `mg/dL`, `bpm`
 becomes `{beats}/min`). The spelling as recorded stays in `unit_source_value`, a spelling suMEDS does
 not know is kept as it is, and the codes keep their names. Codes with a `d_references` id (`LAB//…`,
-`VITAL//…`, `MEDICATION_ADMINISTRATION//…`, `MEDICATION_RATE//…`) take it from `ReferenceUnit`,
-one row per id, so one unit per code. The six numeric codes described only in `messy.yaml` carry the
+`VITAL//…`, `MEDICATION_ADMINISTRATION//END//…`, `MEDICATION_RATE//…`) take it from `ReferenceUnit`,
+one row per id, so one unit per code. `MEDICATION_ADMINISTRATION//START//…` codes carry no value and
+no unit. The six numeric codes described only in `messy.yaml` carry the
 unit their description states, in UCUM: `WEIGHT` `kg`, `HEIGHT` `cm`, `CRRT_HOURS` `h`,
 `HOSPITAL_STAY_DAYS` `d`, and `HEART_SURGERY_CPB_MINUTES` and `HEART_SURGERY_CROSSCLAMP_MINUTES`
 `min`. `SAPS3` is a score and has none. The `d_references` descriptions state no units (their bracketed parts are never the
@@ -331,6 +332,23 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, tests, running the ETL locally, 
 process.
 
 ## Breaking changes
+
+### Unreleased (after 0.4.0)
+
+- **The administered amount is the value of `MEDICATION_ADMINISTRATION//END//<DrugID>`, not of
+    `MEDICATION_ADMINISTRATION//START//<DrugID>`.**
+    `medication.Amount` is the "full amount given regardless of time" of an entry, and SICdb starts a
+    new entry at each change of a continuous application, so a continuous entry's amount is its rate
+    times its length and is known only at its end. On the START it told a prediction made while the
+    entry ran when the entry would end. The END now carries the amount and `IsSingleDose`; the START
+    keeps its time, code, `icustay_id` and `IsSingleDose`, and has no value and no `unit` in
+    `metadata/codes.parquet`. The rate is still `MEDICATION_RATE//<DrugID>` at the start, as
+    MIMIC_IV_MEDS puts `rate` on `INFUSION//START` and `amount` on `INFUSION//END`. A bolus lasts 60
+    seconds in SICdb, so its amount now arrives 60 seconds after its start. Codes, times and event
+    counts are unchanged. To migrate, rebuild; a model that read the START value of a continuous entry
+    was reading that entry's future. `tests/regression/full_summary_stats.json` regenerated. Counts
+    and distributions are unchanged (the 5,129,423 amounts move one to one);
+    `codes.digests.numeric_moments.digest` and the file digests change.
 
 ### 0.4.0 (2026-11-27)
 
