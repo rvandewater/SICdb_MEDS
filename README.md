@@ -332,6 +332,25 @@ process.
 
 ## Breaking changes
 
+### Unreleased (after 0.4.0)
+
+- **`VITAL//<DataID>` is placed at the end of the hour it aggregates, `Offset` + 1 h, not at its
+    start.** A `data_float_h` row aggregates the minute data of the hour that starts at its `Offset`:
+    `rawdata` holds that hour's 60 minutes, the first at `Offset`
+    ([Deserialize Raw Data](https://www.sicdb.com/Documentation/Deserialize_Raw_Data); SICdb's
+    `unpack.py` times minute i at `Offset + i*60`), and `Val` is their average, or their sum for
+    quantitative data such as drainage volume. On the full 1.0.8 release the per-hour norepinephrine,
+    propofol and remifentanil signals equal, on every row, the amount the `medication` table gives in
+    the hour that starts at `Offset`. At `Offset`, the value showed a prediction made during that
+    hour up to 59 minutes of its future. Codes, values, `n_samples` and rows are unchanged; only the
+    time moves. To migrate, rebuild; a window that ends at an hour boundary no longer includes the
+    hour that starts there (MEDS-DEV's SICdb `map` predicates are `VITAL//703` and `VITAL//706`).
+    `tests/regression/full_summary_stats.json` regenerated. Measurements (68,584,759) and their values
+    are unchanged. `counts.n_events` rises from 7,941,577 to 7,979,178 (+0.47 %), because fewer hourly
+    values now share an instant with another event, and `per_subject.n_events` and
+    `measurements_per_day` (median 80.89 → 80.77) move with it; 274 measurements cross a year boundary
+    in `time.by_year`.
+
 ### 0.4.0 (2026-11-27)
 
 - **`SURVIVAL_OBSERVATION_WINDOW//…` is placed at the death, not at the case admission**

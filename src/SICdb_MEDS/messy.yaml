@@ -720,10 +720,27 @@ data_range:
 # arterial and non-invasive pressures, heart rate, SpO2, ventilator settings, temperatures).
 # `Val` is the hourly aggregate and `cnt` the number of minute samples behind it.
 #
+# The value is stamped at the END of its hour, `Offset + 3600`, because a row summarises the hour
+# that STARTS at Offset. SICdb's Float Data Hourly page and `Documentation.pdf` say minute data
+# "was aggregated" into Val, an average, or the sum for quantitative data ("i.e. drainage
+# volume"), and that cnt "indicates the amount of values aggregated"; the Deserialize Raw Data
+# page says `rawdata` is 60 floats and "the first 4 bytes represent the first minute of the
+# hour"; and SICdb's own unpack script (nrodemund/sicdb, `Scripts/Unpack raw data/unpack.py`)
+# times minute i at `Offset + i*60`. The full 1.0.8 release agrees (aggregates only): cnt is never
+# above 60; consecutive rows of one case and DataID are whole hours apart (94.3% exactly one); in
+# a 1-in-25 sample, a SignalFloat row's minute data runs from minute 0 to 59 and Val is its mean
+# (97%); and the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal
+# the amount `medication` delivers in [Offset, Offset + 1 h) on 100% of rows (the hour before or
+# after: 40-70%). At Offset, a prediction made during the hour would see up to 59 minutes of its
+# future, as an infusion's Amount would at its START. A row with a single value (cnt 1: the NRS
+# and RASS scores, SOFA, sparse signals) does not say at which minute of its hour it was charted,
+# so the end of the hour is also the first time it is surely known.
+#
 # The `rawdata` blob is deliberately not read here. It is a hex-encoded stream of 60 IEEE-754
 # floats per row -- the minute-resolution signal -- and unpacking it is a binary decode that
-# no dftly expression can do; SICdb_MEDS.waveform_utils exists for that and stays a separate,
-# opt-in pass.
+# no dftly expression can do, so it is left to a separate pass. Such a pass should time minute i
+# at Offset + i*60, as the unpack script does; a minute value is then known at its own minute,
+# before the hourly aggregate that contains it.
 # ===========================================================================
 data_float_h:
   _table:
@@ -733,12 +750,13 @@ data_float_h:
         cols: [PatientID, OffsetAfterFirstAdmission]
     cols:
       _origin: '("2017-07-02"::?"%Y-%m-%d")::datetime'
-      _t: "$_origin - (-($OffsetAfterFirstAdmission + $Offset))::seconds"
+      # The end of the hour the row aggregates (see above).
+      _tend: "$_origin - (-($OffsetAfterFirstAdmission + $Offset + 3600))::seconds"
   # None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are
   # added here, for the twelve DataIDs that a public source names (see `parent_codes`).
   vital:
     code: 'f"VITAL//{$DataID}"'
-    time: $_t
+    time: $_tend
     numeric_value: $Val
     icustay_id: $CaseID
     # The minute-sample count behind the hourly aggregate; an extra column rather than a
