@@ -1,7 +1,14 @@
 {
   "code_metadata": {
+    "dataset_parents": {
+      "n_codes_with_dataset_parents": 224,
+      "n_distinct_parents": 109,
+      "n_parent_links": 224,
+      "n_parents_absent_from_data": 0,
+      "present": true
+    },
     "description_length": {
-      "mean": 32.3919,
+      "mean": 32.39,
       "n": 4547,
       "quantiles": {
         "p1": 6.0,
@@ -12,7 +19,7 @@
         "p95": 82.7,
         "p99": 115.0
       },
-      "std": 25.099
+      "std": 25.1
     },
     "n_codes": 4547,
     "n_data_codes_missing_from_metadata": 0,
@@ -21,14 +28,6 @@
     "n_with_parent_codes": 2584,
     "ontology": {
       "by_vocabulary": {
-        "DIAGNOSIS": {
-          "keys_digest": "sha256:c6d36e0ebbebf42dc78adbba9a79cdd47b87370678f5e72ae17c3627a74124fe",
-          "n_child_codes": 224,
-          "n_distinct_keys": 109,
-          "n_measurements": 2719,
-          "n_subjects": 2429,
-          "recognized": false
-        },
         "ICD10GM": {
           "keys_digest": "sha256:1370064b1cdc9f80bd439e94a798e2b354f909230123282f3b6c729e323ff03a",
           "n_child_codes": 2153,
@@ -44,7 +43,7 @@
           "n_measurements": 31401975,
           "n_subjects": 21566,
           "numeric": {
-            "mean": 70.8412,
+            "mean": 70.841,
             "n_finite": 31401975,
             "std": 7361.71
           },
@@ -60,15 +59,15 @@
         "n_observed_codes_with_parents": 2584,
         "n_observed_codes_without_parents": 1963
       },
-      "n_codes_in_multiple_vocabularies": 224,
+      "n_codes_in_multiple_vocabularies": 0,
       "n_codes_with_parents": 2584,
-      "n_distinct_parents": 2643,
-      "n_parent_links": 2808,
+      "n_distinct_parents": 2534,
+      "n_parent_links": 2584,
       "n_parents_without_vocabulary": 0,
-      "n_vocabularies": 3,
+      "n_vocabularies": 2,
       "n_vocabularies_recognized": 1,
       "parents_per_code": {
-        "mean": 0.61755,
+        "mean": 0.568,
         "n": 4547,
         "quantiles": {
           "p1": 0.0,
@@ -77,13 +76,13 @@
           "p50": 1.0,
           "p75": 1.0,
           "p95": 1.0,
-          "p99": 2.0
+          "p99": 1.0
         },
-        "std": 0.578604
+        "std": 0.495
       },
       "present": true,
       "vocabularies_per_code": {
-        "mean": 0.61755,
+        "mean": 0.568,
         "n": 4547,
         "quantiles": {
           "p1": 0.0,
@@ -92,9 +91,9 @@
           "p50": 1.0,
           "p75": 1.0,
           "p95": 1.0,
-          "p99": 2.0
+          "p99": 1.0
         },
-        "std": 0.578604
+        "std": 0.495
       }
     },
     "present": true,
@@ -142,7 +141,7 @@
     "n_unique_codes": 4547,
     "occurrence": {
       "n_measurements": {
-        "mean": 15083.5,
+        "mean": 15100.0,
         "n": 4547,
         "quantiles": {
           "p1": 1.0,
@@ -153,10 +152,10 @@
           "p95": 29474.0,
           "p99": 455966.0
         },
-        "std": 110655.0
+        "std": 110700.0
       },
       "n_subjects": {
-        "mean": 1038.23,
+        "mean": 1038.0,
         "n": 4547,
         "quantiles": {
           "p1": 1.0,
@@ -167,7 +166,7 @@
           "p95": 6608.8,
           "p99": 19326.1
         },
-        "std": 3366.01
+        "std": 3366.0
       }
     }
   },
@@ -204,7 +203,7 @@
     "n_subjects_with_static": 21566,
     "n_unique_codes": 4547,
     "numeric": {
-      "mean": 429.697,
+      "mean": 429.7,
       "n_finite": 62335008,
       "n_infinite": 0,
       "n_nan": 0,
@@ -220,9 +219,9 @@
     }
   },
   "dataset": {
-    "created_at": "2026-11-27T16:34:56.741386+00:00",
+    "created_at": "2026-11-30T16:32:12.531714+00:00",
     "dataset_name": "SICdb",
-    "dataset_version": "1.0.8:0.3.0",
+    "dataset_version": "1.0.8:0.4.0",
     "description_uri": "https://physionet.org/content/sicdb/1.0.8/",
     "etl_name": "MEDS_transforms",
     "etl_version": "0.7.3",
@@ -252,7 +251,7 @@
         ]
       },
       "enriched": true,
-      "enriched_at": "2026-11-27T16:35:14Z",
+      "enriched_at": "2026-11-30T16:32:32Z",
       "ontology_source": "rvandewater/sumeds-ontologies@v0.2.0",
       "options": {
         "child_codes": false,
@@ -270,46 +269,46 @@
   },
   "dataset_digest": {
     "by_file": {
-      "data/held_out/0.parquet": "sha256:ee04d2e0bfc7abf42772b1beb6b5b3b0c5d20129c1cfdb0a30cdb961eb1e173a",
-      "data/held_out/1.parquet": "sha256:f259e06bfd374e83c95227dcb1a9baf4e8368f62d472e9c3e2b9c8c3b13caa9d",
-      "data/held_out/2.parquet": "sha256:147efe84544be4a40f9d06eae92c3749eaef326fbeb5c6c25902e3c1b665117a",
-      "data/train/0.parquet": "sha256:d7213a216eacd9ba10720e44ea2d0a1a8798f811db1d6be39b8cc860a1562ace",
-      "data/train/1.parquet": "sha256:b3fada1d499c8105216e5cd880f3db59db3d8e7ede2906f237d63690bf94105c",
-      "data/train/10.parquet": "sha256:89e805cfbce4bed4c0518c30e194d988817c4c5df7ab743a8b869756a206053c",
-      "data/train/11.parquet": "sha256:7c0d4fb1d176d5555fc5a056adb052595ba175a1b31593796b2ceda65b62c2c7",
-      "data/train/12.parquet": "sha256:6052202167b0c289bdf19697d12ed085909630d948d4b1d30952eec295b08650",
-      "data/train/13.parquet": "sha256:084be9215ed8b42450c146a1567cc0278e4e09f14f4e311abae3e650206cb821",
-      "data/train/14.parquet": "sha256:226cdf0c0e06b9e39efd6e1092cc0c4aec3ab6db268263322956fbc7ffd25edd",
-      "data/train/15.parquet": "sha256:39f3539b9372db9e0ecf3f9bf80b236d686683eef63a2278bbda32d681c74889",
-      "data/train/16.parquet": "sha256:a3827be64136e71f15b504ebf20b8e0fe73320e755c95166b679e60b249e6b24",
-      "data/train/17.parquet": "sha256:cc3ca9c0384819b8111730750d6195a0452921854695198dd3e43a2754fbd8e4",
-      "data/train/2.parquet": "sha256:0ea135805aa137b5db41c419292f29181186f6c2025c820ac18b247e16a3b045",
-      "data/train/3.parquet": "sha256:33e5027a266f68fc59b8ee83b8454acf8ffd096410e33705aac823eafa857387",
-      "data/train/4.parquet": "sha256:923a71791e09dbc3825e82cadb57df227c7970cfdde190e6c70aa0f7b3f5a10b",
-      "data/train/5.parquet": "sha256:a72d753616b3dde2657db5ab4fdf42b5a861ac8a8ad1d259e1e2799469a5f19b",
-      "data/train/6.parquet": "sha256:8d57c19d48a34b62d7edffbd29fc873231fc7a0631369dd870d4bd8a7fd0fc98",
-      "data/train/7.parquet": "sha256:495c86aac2564d5a8b18ca11bfd3eb3860b0d1d20be58cf0432b5a16bb9f461b",
-      "data/train/8.parquet": "sha256:349006fcd00fa702e67409ad3bc8d600f24871947ded6f72f8d6a2aceaa3e83f",
-      "data/train/9.parquet": "sha256:3d6ba178662cb256ee3af86cc7f8b45b7e274d558cf5b388e02e55a4a29e5894",
-      "data/tuning/0.parquet": "sha256:8ded82b32464e73912167bdf5c373ad9dcf6c49458b1520c4718437d75ffc0da",
-      "data/tuning/1.parquet": "sha256:cd74cb4fd7bd85f85fe425ae807645f23689c7fcbf95daf07abeff6a5fbb71d4",
-      "data/tuning/2.parquet": "sha256:faa3418fe60ddd1b96992ba5688b2b5ab68889ce63f982578078bfc43a07cf1c",
-      "metadata/codes.parquet": "sha256:68174c84a1d39c589419558bf656f31143ff685a07be00ebfd3ae701ac78feaa",
-      "metadata/dataset.json": "sha256:aadfccdedcb458b3fb033c8bc92ebaa8154f014e2cc393015915e59dfe1777ef",
-      "metadata/subject_splits.parquet": "sha256:2db462ae44180a5468a2b2df54641acd7a62f0b119e2b119fa82d7aed9bf4e67"
+      "data/held_out/0.parquet": "sha256:e53c088637fca7fcd7cc70a66c259cb29a78da15f2c43b63bedd4ce28bd46704",
+      "data/held_out/1.parquet": "sha256:1b7f18469b996237612f05cf935b83190fa19664d225a0bbd5fe52aae8ea5f40",
+      "data/held_out/2.parquet": "sha256:1bd33c53484cd097a859184d98f712185d4489944d7896e9c9a1d65f1065626f",
+      "data/train/0.parquet": "sha256:1a162734a66b3783812eb4541654848ca685f7d6e36d1d2421d0edc694e07851",
+      "data/train/1.parquet": "sha256:c72c1d4e942a4af071c37311cc64761f8c7094a69a700335103ebd5733c63aa5",
+      "data/train/10.parquet": "sha256:d53c08edb3ab018c89f78f7ff430c14f598e30a7020b2fb264bc1b9226c214ce",
+      "data/train/11.parquet": "sha256:6358edfad0da55613ba5edf563b083f7e0dc83ac2b94c2c9a093f91e4f144441",
+      "data/train/12.parquet": "sha256:32f8cad888acf526dca4d8d103afa4756780a8652ec343e7494182008638a72c",
+      "data/train/13.parquet": "sha256:b06cad9c0044b923002507f6bad89ed4094ea32b736e760676ca272376a9762e",
+      "data/train/14.parquet": "sha256:55f93890e9bca655d7b47937ca20facaa9581f550a6df218be7780fffd168f93",
+      "data/train/15.parquet": "sha256:731719a587366d7b1b910a3341fa4738a9b8b0eb0bb760da286312966b6b4977",
+      "data/train/16.parquet": "sha256:5336035538d51bb5dff6b816d5096958c673b22295f81542767e1123e57d0502",
+      "data/train/17.parquet": "sha256:e1e985b1f74f97915de2439d0229f2892b73eb18561f81152594ea1109ccbe0f",
+      "data/train/2.parquet": "sha256:354c20f74f9155d75d30614519b8d48f5aa2e3fc1f9eb755658bd9af943cedbc",
+      "data/train/3.parquet": "sha256:fd9f16dd7487bcf0f1a0a19f6271e3acd0d5ad3fa829563ac4fa278d4d080b71",
+      "data/train/4.parquet": "sha256:19590963943ca462de55fc9c157ea073df11db3c489fa1a052d48114d043c012",
+      "data/train/5.parquet": "sha256:3f47e7ea9452fd6ef00b247b6aa068816a97876b50b12de1ab6e896ff9add497",
+      "data/train/6.parquet": "sha256:a975e6a6a30704d5a31e3ffed421d8da439b50ad43a9eacc78915ca64f8bff7c",
+      "data/train/7.parquet": "sha256:776bb7933c4530ad2e4f8a6e08fcd1ffe4af2412f8d8ecf53f605f5bf980a02c",
+      "data/train/8.parquet": "sha256:058d2242ac1d088bbfd08374fbec37e41ee41c6f49e042ba4008471ec12e0e12",
+      "data/train/9.parquet": "sha256:d871d790c9689a5e36b56eb58d80229aef87a2e9be9fe098129ee1a4ee2f9a45",
+      "data/tuning/0.parquet": "sha256:a26713b30de6a4f6fc9d73cdfa59de41f6fbb5534f7665f5d5b44438be654857",
+      "data/tuning/1.parquet": "sha256:c082365df5a1f9b4586a1c8dd708a3fd3244b0ba128b4d3af028edc20baad6e0",
+      "data/tuning/2.parquet": "sha256:e3788575f9a34a36bd887112c4b8b9ebd4a8b43e45f0f0370540fdee97e3e2f8",
+      "metadata/codes.parquet": "sha256:e49269a33520a664809dfbe568f25be1ef16269e23ec81aa64dec2213f60769a",
+      "metadata/dataset.json": "sha256:2cb8a3a5bbb4d72dcc67828db475ac5e24b58cbcd789ca21e5814209414b765d",
+      "metadata/subject_splits.parquet": "sha256:840ad87991855659f92a5855de817858cf7893bb52256bc2ce7696c1428d5640"
     },
-    "code_metadata": "sha256:c31dfc0769eb18c5f1ece178b8c4c92b3b15960c08dd01ddc24af9c7e2ce0cd0",
-    "combined": "sha256:080c11b7bc49e3477dcdbfd7f650781bbe3b2f6d3d27f2e0204b1454c83652ac",
+    "code_metadata": "sha256:d3c81a8734a20892f31de68af4a4667ffa75c26fd577d2facaa80bd6f61e95d8",
+    "combined": "sha256:32569070b234821b4a6c5a08800fb13bf11c9682d29599cd1f9636c6e2a9d41d",
     "data": {
-      "digest": "sha256:452dd5bbbce647d17a24ef7ecdf0c5c619a1263e7e0b1359bb91a3962e75a448",
+      "digest": "sha256:293e58ea2cf81d8f49e8fd59522293d21e0945b10111e694571b1097caca5adc",
       "n_files": 24
     },
-    "dataset_metadata": "sha256:acc21236b50871ca2060becced1346d713eb6b39703854652b9c2de1adf4d72c",
+    "dataset_metadata": "sha256:2929c8a34daf977d55267bac54859c947ecfb4be017fd87c2727a2c6ba4c1b25",
     "method": "files",
     "n_files": 27,
-    "subject_splits": "sha256:374779f95392ad46254c7fab3c03493433c1751f9b5082bccff8454c52662b0d"
+    "subject_splits": "sha256:d39688ab9842c8d50fed49619a5bc5032db47b48838e87658e7c3c5b2a4eba63"
   },
-  "extracted_at": "2026-11-27T16:35:20.714495",
+  "extracted_at": "2026-12-04T17:10:08.217611",
   "layout": {
     "code_metadata_columns": {
       "category": "List(String)",
@@ -393,10 +392,38 @@
     ],
     "shard_names_digest": "sha256:945670ae881f73b16c70c6d1f8e2f6e6e65c890590186275a907e9e6fdf1aa39"
   },
-  "meds_summary_stats_version": "0.0.4",
+  "meds_summary_stats_version": "0.1.0",
   "per_subject": {
+    "age_years": {
+      "mean": 66.168,
+      "n": 21563,
+      "quantiles": {
+        "p1": 20.5082,
+        "p25": 55.6099,
+        "p5": 30.5732,
+        "p50": 70.5083,
+        "p75": 76.5577,
+        "p95": 90.0,
+        "p99": 90.0
+      },
+      "std": 16.12
+    },
+    "follow_up_days": {
+      "mean": 130.4,
+      "n": 21566,
+      "quantiles": {
+        "p1": 6.0,
+        "p25": 7.5,
+        "p5": 6.0,
+        "p50": 14.5,
+        "p75": 45.9049,
+        "p95": 822.54,
+        "p99": 2032.23
+      },
+      "std": 369.6
+    },
     "measurements_per_day": {
-      "mean": 137.893,
+      "mean": 137.89,
       "n": 21566,
       "quantiles": {
         "p1": 1.0926,
@@ -407,10 +434,10 @@
         "p95": 479.249,
         "p99": 968.626
       },
-      "std": 180.946
+      "std": 180.95
     },
     "n_events": {
-      "mean": 368.245,
+      "mean": 368.2,
       "n": 21566,
       "quantiles": {
         "p1": 30.0,
@@ -421,10 +448,10 @@
         "p95": 1277.5,
         "p99": 2788.85
       },
-      "std": 550.088
+      "std": 550.1
     },
     "n_measurements": {
-      "mean": 3180.23,
+      "mean": 3180.0,
       "n": 21566,
       "quantiles": {
         "p1": 157.65,
@@ -435,10 +462,10 @@
         "p95": 11942.8,
         "p99": 29481.1
       },
-      "std": 5777.04
+      "std": 5777.0
     },
     "n_unique_codes": {
-      "mean": 218.901,
+      "mean": 218.9,
       "n": 21566,
       "quantiles": {
         "p1": 69.0,
@@ -449,10 +476,10 @@
         "p95": 360.0,
         "p99": 437.35
       },
-      "std": 79.2927
+      "std": 79.29
     },
     "span_days": {
-      "mean": 24240.6,
+      "mean": 24241.0,
       "n": 21566,
       "quantiles": {
         "p1": 7493.62,
@@ -463,7 +490,7 @@
         "p95": 33061.1,
         "p99": 33148.5
       },
-      "std": 5921.57
+      "std": 5922.0
     }
   },
   "splits": {
@@ -486,7 +513,7 @@
     "n_subjects_in_splits_without_data": 0,
     "present": true
   },
-  "stats_schema_version": 2,
+  "stats_schema_version": 3,
   "time": {
     "by_year": {
       "1926": {
