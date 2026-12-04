@@ -220,9 +220,9 @@
     }
   },
   "dataset": {
-    "created_at": "2026-11-27T16:34:56.741386+00:00",
+    "created_at": "2026-12-04T16:39:26.151747+00:00",
     "dataset_name": "SICdb",
-    "dataset_version": "1.0.8:0.3.0",
+    "dataset_version": "1.0.8:0.4.0",
     "description_uri": "https://physionet.org/content/sicdb/1.0.8/",
     "etl_name": "MEDS_transforms",
     "etl_version": "0.7.3",
@@ -252,7 +252,7 @@
         ]
       },
       "enriched": true,
-      "enriched_at": "2026-11-27T16:35:14Z",
+      "enriched_at": "2026-12-04T16:39:44Z",
       "ontology_source": "rvandewater/sumeds-ontologies@v0.2.0",
       "options": {
         "child_codes": false,
@@ -294,22 +294,22 @@
       "data/tuning/0.parquet": "sha256:8ded82b32464e73912167bdf5c373ad9dcf6c49458b1520c4718437d75ffc0da",
       "data/tuning/1.parquet": "sha256:cd74cb4fd7bd85f85fe425ae807645f23689c7fcbf95daf07abeff6a5fbb71d4",
       "data/tuning/2.parquet": "sha256:faa3418fe60ddd1b96992ba5688b2b5ab68889ce63f982578078bfc43a07cf1c",
-      "metadata/codes.parquet": "sha256:68174c84a1d39c589419558bf656f31143ff685a07be00ebfd3ae701ac78feaa",
-      "metadata/dataset.json": "sha256:aadfccdedcb458b3fb033c8bc92ebaa8154f014e2cc393015915e59dfe1777ef",
+      "metadata/codes.parquet": "sha256:2f41dfbb6885ea315bc9ed277e482558118d331cdf4fc56c2b2607752dde4101",
+      "metadata/dataset.json": "sha256:c7d71b1f1d22bec8b8c45fb2b9bc17dd4894b8b6078fcacb235d4f4b85e9fdba",
       "metadata/subject_splits.parquet": "sha256:2db462ae44180a5468a2b2df54641acd7a62f0b119e2b119fa82d7aed9bf4e67"
     },
-    "code_metadata": "sha256:c31dfc0769eb18c5f1ece178b8c4c92b3b15960c08dd01ddc24af9c7e2ce0cd0",
-    "combined": "sha256:080c11b7bc49e3477dcdbfd7f650781bbe3b2f6d3d27f2e0204b1454c83652ac",
+    "code_metadata": "sha256:155c2409728f08136a46a9897edd26cb51d665b048ded4e9deaed1f512558ad5",
+    "combined": "sha256:a0dca6725cc2564be7d58f82b8f3a93e9dd769fa60617c60f06040dc47fce32f",
     "data": {
       "digest": "sha256:452dd5bbbce647d17a24ef7ecdf0c5c619a1263e7e0b1359bb91a3962e75a448",
       "n_files": 24
     },
-    "dataset_metadata": "sha256:acc21236b50871ca2060becced1346d713eb6b39703854652b9c2de1adf4d72c",
+    "dataset_metadata": "sha256:887d9c05f253c28baa3d37812f3f4edbc2bed7959e58ad4b56a4eb7c0088d4a3",
     "method": "files",
     "n_files": 27,
     "subject_splits": "sha256:374779f95392ad46254c7fab3c03493433c1751f9b5082bccff8454c52662b0d"
   },
-  "extracted_at": "2026-11-27T16:35:20.714495",
+  "extracted_at": "2026-12-04T16:39:48.274438",
   "layout": {
     "code_metadata_columns": {
       "category": "List(String)",

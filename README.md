@@ -110,8 +110,10 @@ fall before the ICU admission itself.
 [UCUM](https://ucum.org/) by suMEDS's `sumeds_normalize_units` stage (`mg/dl` becomes `mg/dL`, `bpm`
 becomes `{beats}/min`). The spelling as recorded stays in `unit_source_value`, a spelling suMEDS does
 not know is kept as it is, and the codes keep their names. Codes with a `d_references` id (`LAB//…`,
-`VITAL//…`, `MEDICATION_ADMINISTRATION//…`, `MEDICATION_RATE//…`) take it from `ReferenceUnit`,
-one row per id, so one unit per code. The six numeric codes described only in `messy.yaml` carry the
+`VITAL//…`, `MEDICATION_ADMINISTRATION//…`) take it from `ReferenceUnit`, one row per id, so one unit
+per code. `MEDICATION_RATE//…` carries `AmountPerMinute`, which SICdb documents as the "Dosage per
+minute" of the amount, so its unit is `ReferenceUnit` per minute (`ml` becomes `ml/min`, written
+`mL/min`), and none when the drug has no `ReferenceUnit`. The six numeric codes described only in `messy.yaml` carry the
 unit their description states, in UCUM: `WEIGHT` `kg`, `HEIGHT` `cm`, `CRRT_HOURS` `h`,
 `HOSPITAL_STAY_DAYS` `d`, and `HEART_SURGERY_CPB_MINUTES` and `HEART_SURGERY_CROSSCLAMP_MINUTES`
 `min`. `SAPS3` is a score and has none. The `d_references` descriptions state no units (their bracketed parts are never the
@@ -331,6 +333,23 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, tests, running the ETL locally, 
 process.
 
 ## Breaking changes
+
+### Unreleased (after 0.4.0)
+
+- **`MEDICATION_RATE//…` is in the amount's unit per minute, not in the amount's unit.** The code
+    carries `medication.AmountPerMinute`, which SICdb's
+    [Medication page](https://www.sicdb.com/Documentation/Medication_Data) defines as the "Dosage per
+    minute" (and `Amount`, the "Full amount given regardless of time"), both in the unit
+    `d_references` records for the drug. Its `unit` was that `ReferenceUnit` as it stands (`ml`
+    written `mL`, `g`), so a rate read as an amount. It is now `ReferenceUnit` followed by `/min`
+    (`unit_source_value` `ml/min`, `unit` `mL/min`), and null for a drug without a `ReferenceUnit`.
+    On the full 1.0.8 release, `Amount` equals `AmountPerMinute` × (`OffsetDrugEnd` − `Offset`) / 60
+    within 0.001 % on every one of the 2,314,248 continuous rows, which confirms the minute. Codes,
+    events, values and times are unchanged; only `unit` and `unit_source_value` of the 202
+    `MEDICATION_RATE//…` codes in `metadata/codes.parquet` change. To migrate, rebuild, or append
+    `/min` to the unit of every `MEDICATION_RATE//…` code; code that converted rates with the old
+    unit treated them as amounts. `tests/regression/full_summary_stats.json` regenerated; its counts
+    and distributions are unchanged.
 
 ### 0.4.0 (2026-11-27)
 
