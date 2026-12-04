@@ -143,6 +143,8 @@ D_REFERENCES = {
     2296: ("Arterial", "LaboratoryType", "", "", ""),
     3001: ("Synthetic drug", "Drug", "mg", "", ""),
     3002: ("Synthetic fluid", "Fluid", "ml", "", ""),
+    # A drug with no ReferenceUnit: its rate gets no unit, not a bare "/min".
+    3003: ("Synthetic unitless drug", "Drug", "", "", ""),
     3096: ("Synthetic heart surgery type", "Field", "", "", ""),
     3097: ("Synthetic precondition", "Field", "", "", ""),
     3111: ("Synthetic NYHA class", "Field", "", "", ""),
@@ -170,6 +172,7 @@ MEDICATION = [
     (2, 1, 101, 3002, 7200, 14400, 500.0, 1.39, 0),
     (3, 2, 201, 3001, 1800, 1860, 0.0, 0.0, 1),
     (4, 3, 301, 3002, 3600, 7200, 250.0, 2.08, 0),
+    (5, 1, 101, 3003, 10800, 14400, 30.0, 0.5, 0),
 ]
 
 DATA_REF = [
