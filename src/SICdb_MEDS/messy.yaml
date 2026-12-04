@@ -722,16 +722,19 @@ data_range:
 #
 # The value is stamped at the END of its hour, `Offset + 3600`, because a row summarises the hour
 # that STARTS at Offset. SICdb's Float Data Hourly page and `Documentation.pdf` say minute data
-# "was aggregated" into Val, an average, or the sum for quantitative signals such as urine output
-# (725), and that cnt "indicates the amount of values aggregated"; the Deserialize Raw Data page
-# says `rawdata` is 60 floats and "the first 4 bytes represent the first minute of the hour"; and
-# SICdb's own unpack script (nrodemund/sicdb, Scripts/Unpack raw data/unpack.py) gives minute i the
-# offset `Offset + i*60`. The full 1.0.8 release agrees (aggregates only): cnt is never above 60,
-# consecutive rows of one case and DataID are a whole number of hours apart (94.3% exactly one),
-# and each DrugDosagePerHour row (norepinephrine, propofol, remifentanil) equals, for 100% of its
-# rows, the drug the `medication` table delivers in [Offset, Offset + 1 h), against 40-70% for
-# the hour before or after. At Offset, a prediction made at t would see up to 59 minutes of t's
-# future. The time an hour is known is its end, as for the amount of a medication entry.
+# "was aggregated" into Val, an average, or the sum for quantitative data ("i.e. drainage
+# volume"), and that cnt "indicates the amount of values aggregated"; the Deserialize Raw Data
+# page says `rawdata` is 60 floats and "the first 4 bytes represent the first minute of the
+# hour"; and SICdb's own unpack script (nrodemund/sicdb, `Scripts/Unpack raw data/unpack.py`)
+# times minute i at `Offset + i*60`. The full 1.0.8 release agrees (aggregates only): cnt is never
+# above 60; consecutive rows of one case and DataID are whole hours apart (94.3% exactly one); in
+# a 1-in-25 sample, a SignalFloat row's minute data runs from minute 0 to 59 and Val is its mean
+# (97%); and the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal
+# the amount `medication` delivers in [Offset, Offset + 1 h) on 100% of rows (the hour before or
+# after: 40-70%). At Offset, a prediction made during the hour would see up to 59 minutes of its
+# future, as an infusion's Amount would at its START. A row with a single value (cnt 1: the NRS
+# and RASS scores, SOFA, sparse signals) does not say at which minute of its hour it was charted,
+# so the end of the hour is also the first time it is surely known.
 #
 # The `rawdata` blob is deliberately not read here. It is a hex-encoded stream of 60 IEEE-754
 # floats per row -- the minute-resolution signal -- and unpacking it is a binary decode that
