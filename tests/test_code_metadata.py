@@ -77,7 +77,9 @@ def test_built_codes_have_one_string_unit(codes: pl.DataFrame):
     assert recorded["LAB//2001//UNSPEC"] == "mg/dl"
     assert (unit["VITAL//5001"], recorded["VITAL//5001"]) == ("{beats}/min", "bpm")
     assert unit["VITAL//708"] == "/min"
-    assert unit["MEDICATION_ADMINISTRATION//START//3001"] == "mg"
+    assert unit["MEDICATION_ADMINISTRATION//END//3001"] == "mg"
+    # A START has no value, so it has no unit.
+    assert unit["MEDICATION_ADMINISTRATION//START//3001"] is None
     assert (unit["WEIGHT"], unit["HEIGHT"]) == ("kg", "cm")
     assert unit["HEART_SURGERY_CPB_MINUTES"] == "min"
     assert unit["LAB//2004//UNSPEC"] is None  # no ReferenceUnit
