@@ -343,14 +343,13 @@ process.
     propofol and remifentanil signals equal, on every row, the amount the `medication` table gives in
     the hour that starts at `Offset`. At `Offset`, the value showed a prediction made during that
     hour up to 59 minutes of its future. Codes, values, `n_samples` and rows are unchanged; only the
-    time moves. To migrate, rebuild; a task whose window ends at an hour boundary now sees the hour
-    that ended there rather than the one that starts there (MEDS-DEV's SICdb `map` predicates are
-    `VITAL//703` and `VITAL//706`). `tests/regression/full_summary_stats.json` regenerated.
-    Measurements (68,584,759) and their values are unchanged.
-    `counts.n_events` rises from 7,941,577 to 7,979,178 (+0.47 %), because fewer hourly values now share an
-    instant with another event, and `per_subject.n_events` and
-    `measurements_per_day` (median 80.89 → 80.77) move with it; 274 measurements cross a year
-    boundary in `time.by_year`.
+    time moves. To migrate, rebuild; a window that ends at an hour boundary no longer includes the
+    hour that starts there (MEDS-DEV's SICdb `map` predicates are `VITAL//703` and `VITAL//706`).
+    `tests/regression/full_summary_stats.json` regenerated. Measurements (68,584,759) and their values
+    are unchanged. `counts.n_events` rises from 7,941,577 to 7,979,178 (+0.47 %), because fewer hourly
+    values now share an instant with another event, and `per_subject.n_events` and
+    `measurements_per_day` (median 80.89 → 80.77) move with it; 274 measurements cross a year boundary
+    in `time.by_year`.
 
 ### 0.4.0 (2026-11-27)
 
