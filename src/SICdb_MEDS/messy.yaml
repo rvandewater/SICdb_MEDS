@@ -567,8 +567,11 @@ medication:
   #
   # An administration is two codes, `MEDICATION_ADMINISTRATION//START//<DrugID>` and
   # `MEDICATION_ADMINISTRATION//END//<DrugID>`, the spelling the MEDS ETLs move to for the two ends of
-  # an interval (alignEHR#53); swap START for END to pair them. The family says these are charted
-  # administrations: `MEDICATION//START` is an order or prescription in the other ETLs.
+  # an interval (alignEHR#53); swap START for END and match `EventID` (the medication row's id, on
+  # both) to pair them. The code alone is ambiguous: a rate change ends one entry and starts the
+  # next of the same drug at the same time, and parallel lines of a drug overlap. The family says
+  # these are charted administrations: `MEDICATION//START` is an order or prescription in the
+  # other ETLs.
   #
   # The amount is the END's value. SICdb documents Amount as the "full amount given regardless of
   # time" of an entry, and "each change of a continuous application will end the current entry and
@@ -579,14 +582,20 @@ medication:
   # at the start, as MIMIC_IV_MEDS puts inputevents.rate on INFUSION//START and amount on
   # INFUSION//END. A bolus ends 60 seconds after its start ("a single dose is set to 60 second
   # admission time"), so its amount arrives 60 seconds later; SICdb times drugs to +/- 5-15 minutes.
-  # Without a value, a START differs from another only by subject, case, time, DrugID and
-  # IsSingleDose (MEDS-Extract merges identical events); no two emitting rows of 1.0.8 share all
-  # five.
+  # The START carries the row's EventID as well: without a value it would otherwise differ from
+  # another START only by subject, case, time, DrugID and IsSingleDose, and MEDS-Extract merges
+  # identical events.
+  #
+  # One trace of the end stays on the START: it is emitted only if Amount > 0, and a continuous
+  # entry's Amount is known only at its end, so that a START exists tells that its entry will
+  # deliver something. It affects at most the 0.23% of rows with Amount 0, and keeps every START
+  # paired with an END.
   administration:
     code: 'f"MEDICATION_ADMINISTRATION//START//{$DrugID}" if $Amount > 0'
     time: $_t
     icustay_id: $CaseID
     IsSingleDose: $IsSingleDose
+    EventID: $id
     _metadata:
       d_references:
         DrugID: $ReferenceGlobalID

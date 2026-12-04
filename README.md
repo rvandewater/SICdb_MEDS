@@ -342,7 +342,9 @@ process.
     times its length and is known only at its end. On the START it told a prediction made while the
     entry ran when the entry would end. The END now carries the amount and `IsSingleDose`; the START
     keeps its time, code, `icustay_id` and `IsSingleDose`, and has no value and no `unit` in
-    `metadata/codes.parquet`. The rate is still `MEDICATION_RATE//<DrugID>` at the start, as
+    `metadata/codes.parquet`. The START now also carries `EventID`, the medication row's id the END
+    already had, so a START pairs with its END by `EventID` (the code alone is ambiguous when the
+    same drug runs in consecutive or parallel entries). The rate is still `MEDICATION_RATE//<DrugID>` at the start, as
     MIMIC_IV_MEDS puts `rate` on `INFUSION//START` and `amount` on `INFUSION//END`. A bolus lasts 60
     seconds in SICdb, so its amount now arrives 60 seconds after its start. Codes, times and event
     counts are unchanged. To migrate, rebuild; a model that read the START value of a continuous entry
