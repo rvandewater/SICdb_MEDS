@@ -168,10 +168,12 @@ LABORATORY = [
 
 MEDICATION = [
     # id, PatientID, CaseID, DrugID, Offset, OffsetDrugEnd, Amount, AmountPerMinute, IsSingleDose
+    # As in SICdb, a continuous entry's Amount is its rate times its length (500 ml over 120 min,
+    # 250 ml and 30 units over 60 min), and a single dose lasts 60 seconds.
     (1, 1, 101, 3001, 3600, 3660, 5.0, 5.0, 1),
-    (2, 1, 101, 3002, 7200, 14400, 500.0, 1.39, 0),
+    (2, 1, 101, 3002, 7200, 14400, 500.0, 4.17, 0),
     (3, 2, 201, 3001, 1800, 1860, 0.0, 0.0, 1),
-    (4, 3, 301, 3002, 3600, 7200, 250.0, 2.08, 0),
+    (4, 3, 301, 3002, 3600, 7200, 250.0, 4.17, 0),
     (5, 1, 101, 3003, 10800, 14400, 30.0, 0.5, 0),
 ]
 
