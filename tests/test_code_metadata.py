@@ -11,7 +11,9 @@ from pathlib import Path
 import polars as pl
 import pyarrow.parquet as pq
 import pytest
-from MEDS_extract.config import MessyConfig
+from dftly import Parser
+from MEDS_extract.config import MessyConfig, compile_metadata_block
+from MEDS_extract.extract_code_metadata.extract_code_metadata import extract_metadata
 from meds import CodeMetadataSchema
 
 from SICdb_MEDS import MESSY_CFG
@@ -61,6 +63,31 @@ def test_literal_codes_keep_their_spelling(cfg: MessyConfig):
     assert codes == expected
 
 
+def test_rate_unit_is_the_amount_unit_per_minute(cfg: MessyConfig):
+    """`MEDICATION_RATE//<DrugID>` carries AmountPerMinute, so its unit is ReferenceUnit per minute.
+
+    A null or empty ReferenceUnit gives no unit, never a bare "/min". The build reads an empty CSV
+    field as null, so the empty string is checked here, on the `d_references` block itself.
+    """
+    medication = next(t for t in cfg.event_tables if t.input_prefix == "medication")
+    rate = next(e for e in medication.events if e.name == "infusion_rate")
+    block = compile_metadata_block(
+        rate.metadata["d_references"],
+        frozenset(Parser()(rate.raw_code).referenced_columns),
+        code_template_str=rate.raw_code,
+    )
+    d_references = pl.DataFrame(
+        {
+            "ReferenceGlobalID": [1, 2, 3, 4],
+            "ReferenceValue": ["a", "b", "c", "d"],
+            "ReferenceName": ["Drug"] * 4,
+            "ReferenceUnit": ["mg", "ml", "", None],
+        }
+    )
+    units = extract_metadata(d_references, block).sort("DrugID")["unit"].to_list()
+    assert units == ["mg/min", "ml/min", None, None]
+
+
 def test_built_codes_have_one_string_unit(codes: pl.DataFrame):
     """On the synthetic build: dictionary units, the literals the descriptions state, and none else.
 
@@ -80,6 +107,19 @@ def test_built_codes_have_one_string_unit(codes: pl.DataFrame):
     assert unit["MEDICATION_ADMINISTRATION//END//3001"] == "mg"
     # A START has no value, so it has no unit.
     assert unit["MEDICATION_ADMINISTRATION//START//3001"] is None
+    # AmountPerMinute is the amount's unit per minute; only continuous rows emit a rate, and a
+    # drug without a ReferenceUnit gets no unit rather than a bare "/min".
+    rates = {c for c in unit if c.startswith("MEDICATION_RATE//")}
+    assert rates == {
+        "MEDICATION_RATE//3002",
+        "MEDICATION_RATE//3003",
+    }
+    assert (unit["MEDICATION_RATE//3002"], recorded["MEDICATION_RATE//3002"]) == (
+        "mL/min",
+        "ml/min",
+    )
+    assert unit["MEDICATION_RATE//3003"] is None
+    assert recorded["MEDICATION_RATE//3003"] is None
     assert (unit["WEIGHT"], unit["HEIGHT"]) == ("kg", "cm")
     assert unit["HEART_SURGERY_CPB_MINUTES"] == "min"
     assert unit["LAB//2004//UNSPEC"] is None  # no ReferenceUnit

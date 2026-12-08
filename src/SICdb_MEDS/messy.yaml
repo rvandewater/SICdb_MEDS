@@ -617,6 +617,12 @@ medication:
   # Rate is only meaningful for the 45% of rows that are continuous: "Metavision does not
   # differ between continuous or single doses ... a single dose is set to 60 second admission
   # time", which makes AmountPerMinute a restatement of Amount on a bolus.
+  #
+  # AmountPerMinute is the "Dosage per minute" and ReferenceUnit is the unit of the amount (ml, g,
+  # IE, ...), so the rate's unit is ReferenceUnit per minute: on the full 1.0.8 release, Amount ==
+  # AmountPerMinute * (OffsetDrugEnd - Offset) / 60 within 0.001% on every continuous row
+  # (aggregates only). A drug without a ReferenceUnit gets no unit rather than a bare "/min" (a
+  # null or empty ReferenceUnit fails `!= ""`, and an else-less conditional yields null).
   infusion_rate:
     code: 'f"MEDICATION_RATE//{$DrugID}" if $IsSingleDose == 0 and $AmountPerMinute > 0'
     time: $_t
@@ -626,7 +632,7 @@ medication:
       d_references:
         DrugID: $ReferenceGlobalID
         description: $ReferenceValue
-        unit: $ReferenceUnit
+        unit: 'f"{$ReferenceUnit}/min" if $ReferenceUnit != ""'
         category: $ReferenceName
 
 # ===========================================================================
