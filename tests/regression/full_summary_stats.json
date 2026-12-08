@@ -194,7 +194,7 @@
     ]
   },
   "counts": {
-    "n_events": 7941577,
+    "n_events": 7979178,
     "n_measurements": 68584759,
     "n_static_measurements": 21566,
     "n_subjects": 21566,
@@ -219,7 +219,7 @@
     }
   },
   "dataset": {
-    "created_at": "2026-12-08T15:43:57.127027+00:00",
+    "created_at": "2026-12-08T15:46:44.944266+00:00",
     "dataset_name": "SICdb",
     "dataset_version": "1.0.8:0.4.0",
     "description_uri": "https://physionet.org/content/sicdb/1.0.8/",
@@ -251,7 +251,7 @@
         ]
       },
       "enriched": true,
-      "enriched_at": "2026-12-08T15:44:18Z",
+      "enriched_at": "2026-12-08T15:47:06Z",
       "ontology_source": "rvandewater/sumeds-ontologies@v0.2.0",
       "options": {
         "child_codes": false,
@@ -269,46 +269,46 @@
   },
   "dataset_digest": {
     "by_file": {
-      "data/held_out/0.parquet": "sha256:8b002d1e490b1e7c8db3f16ef0885d9c876199ac003af1ecfbabcf2bcdfd98c5",
-      "data/held_out/1.parquet": "sha256:0390af914371adf4c42f2670cd943af823fe40247e92b0709de0dcf793faf077",
-      "data/held_out/2.parquet": "sha256:9d7e96fd4143009bd1bb28fa2be7a14d156c669ee499ecf1fd39e3ec92cc3991",
-      "data/train/0.parquet": "sha256:a93548f57f3a9b2f0463ca5ff483b7b0bac802d0929c10c4c377b9c452860c61",
-      "data/train/1.parquet": "sha256:5bec0c72cf34648bd76eceda41bdcb57a1a1b1035200fd9f72c56f76d53c5b8c",
-      "data/train/10.parquet": "sha256:83a5afb8dfe42aae67b6afd431da0c5882b560cc8a5121cb375d889d7048cd4b",
-      "data/train/11.parquet": "sha256:e50a4929a13590b29a4c0a0d58c2cc2fa1baad8088687a503a8a45e5b663da0c",
-      "data/train/12.parquet": "sha256:f18c4347ecff13232e23639744d79edf0858b00d101da6d4a48c0cfd693d7ff6",
-      "data/train/13.parquet": "sha256:ce931c943eba356676b8ad2013f8edb09684d94d98bf9e77ed309878c07992f2",
-      "data/train/14.parquet": "sha256:5a922e65f523d1af94ae4385efc00ec6e0357e7bb7c28c3c44d1ba3174cb40b4",
-      "data/train/15.parquet": "sha256:0cda3bb8fd863606c74139ffcf9aff566bff310f987939082ce141b20de8f1ce",
-      "data/train/16.parquet": "sha256:5e485b558a24543bddb96a66894e5704e288145a5acec54b1ab0d75b57d77bb4",
-      "data/train/17.parquet": "sha256:fbdf7450a869855c29678622d3a72885c0086c186407d4a172ec2f2b17880c0d",
-      "data/train/2.parquet": "sha256:e782d457be11c19445a7759f48ae2b6d97d861047097a8a023d895469377a550",
-      "data/train/3.parquet": "sha256:42c2110cf59c90c3864f9b670c901a3b4785571d5f94e4333c428cadffdf6610",
-      "data/train/4.parquet": "sha256:7c696444dc13f25488c1e8864dd3d2ee0cd339fc6c7c5bb9743fd8f0bd6f28fb",
-      "data/train/5.parquet": "sha256:57ac4ca900db53a70875b3da03ba98abef0a55d707abb01d32fc7c87017dde60",
-      "data/train/6.parquet": "sha256:bd451f459677381ed2c564146ece0235999b543d87e2f010bf359f87b28a58f0",
-      "data/train/7.parquet": "sha256:69877102eece60176e6b026020d821dff26d3737e4ad431ba4577e2c9578ad0f",
-      "data/train/8.parquet": "sha256:89be21eec8ce38fc6d649c81ac1a547480e024e626ccdd73d12e51e43db68025",
-      "data/train/9.parquet": "sha256:5f08554dcb686bb5d05a6f121995e4c5ab45e824b00d6c534cc720449715cd31",
-      "data/tuning/0.parquet": "sha256:a83f5c5b40c8284a95c985f9493f40540198f68ed3e2326197f052e3d7526d91",
-      "data/tuning/1.parquet": "sha256:8443eefeada30d6956a53f49f465209a7332fc802c0a184995e878074026e0f8",
-      "data/tuning/2.parquet": "sha256:22be15b340c562bea26b918c18c4e30791fbef1b0bd1904374aa12aabfbe998e",
-      "metadata/codes.parquet": "sha256:de2daf3616acd7cfc59dc68fb46bc23e04b87d7181c8f60757242c659722d196",
-      "metadata/dataset.json": "sha256:e709f7ec5f84c73b3bc47d9bd0913ed7dd0cf090b946a777113b034d8ca6d986",
+      "data/held_out/0.parquet": "sha256:e8e46179748754e98d987f1594d9d834a35a7ff82ac867cb672d42248cac7982",
+      "data/held_out/1.parquet": "sha256:1aa275607dc6730216524f7cb25b705e28854beb9d4a7401ae8e5406fa6eaa87",
+      "data/held_out/2.parquet": "sha256:4e23d4f8064be6c88b0c9e65a7f4fc5ac7a3dc7031aba17c65af4558c54fa562",
+      "data/train/0.parquet": "sha256:3bb82e9c9020d1b985a7d8ac34e34ac251ed17a48a5dcd7aef2e71a3f26e52bc",
+      "data/train/1.parquet": "sha256:6de2717aba65bce9d3020c20b0456b6838c8779210fe37c5cde59abd3341aefa",
+      "data/train/10.parquet": "sha256:7b441f48e0ff541e0509534850f90e36dd0599d84b0a4a6dc76cfb516ff1b3fb",
+      "data/train/11.parquet": "sha256:909d3977b8886b1242b317476f93db28a35af1f0af73b154f7176feb01462b6d",
+      "data/train/12.parquet": "sha256:757505df9d83b57132504077db46d098703359809ae4a89758a24dfea82fbed7",
+      "data/train/13.parquet": "sha256:5ed7c744ddff1954af1d76092ef1c4b4cbbeb2846b5462fefce1b9f372f662a4",
+      "data/train/14.parquet": "sha256:c6f655a4748a2440d460ab937e1d30eb19437d1eae668d172e713c6b5052d39e",
+      "data/train/15.parquet": "sha256:c48b4e9039b6ba25ebf35342afe2ba6c3b1508b99f756ab3d8f56c9d5a288855",
+      "data/train/16.parquet": "sha256:fb20054115864836478612c41a56269586d7e39989636a2cd8f54fe4148c77c7",
+      "data/train/17.parquet": "sha256:d32eb00d5094c5eeeac706178f8b01dda448a0918fa694cedab71d50fce7e429",
+      "data/train/2.parquet": "sha256:a067c56d5507e616f36bf4ada346ef75fcd3251ea408bc87167470fa10b59fd4",
+      "data/train/3.parquet": "sha256:2d0dcaebddbb875e9312dc710523e94adc92ce48f5433e4f46c83134730b0339",
+      "data/train/4.parquet": "sha256:f617855b4dd3e99d3a5dff7be9707107d56dc482db05dc802c656d4600f63b56",
+      "data/train/5.parquet": "sha256:552a6cf7a03f7f38423d21fb6c2345cc484f464ef1ddc21a700bbb4f06c80ea1",
+      "data/train/6.parquet": "sha256:61ddc3467cb7f804a4b7fa7e2db913abbd2af5c0221e37cbeb2109eab5e4f547",
+      "data/train/7.parquet": "sha256:cb7c5effe35b29b8405bc6b5795c6234afc086082f3423b5512f9056eb8e3533",
+      "data/train/8.parquet": "sha256:7db3451da44eb659877936473cf973fb66cbbb384ef4da123ccdf58d943c573f",
+      "data/train/9.parquet": "sha256:cbe82ef399ee048a8f25cd1ba7b65208106c98aacec70d403abe19b7c2fe96e7",
+      "data/tuning/0.parquet": "sha256:4ac0997f2bbf2244127463f2a0242737be9c823b555f24f96c610229d0f19b36",
+      "data/tuning/1.parquet": "sha256:6a3d83159a3bb84b4d81c54f58c8252c2043bd6ec875d62a93656a8db79a746d",
+      "data/tuning/2.parquet": "sha256:5ab54c3038b2993c25a9bc7d3a368d7d9ba3697c893b7b82796d99a04bedcce7",
+      "metadata/codes.parquet": "sha256:19785c71e20f88d4d06ee19c1294a7b4bcf7f11306ef0a9800722f5220fade5a",
+      "metadata/dataset.json": "sha256:6829c2faccea8da2643fe222882266e36648cae9b07f067b5a8264ad5d4bc6cf",
       "metadata/subject_splits.parquet": "sha256:2db462ae44180a5468a2b2df54641acd7a62f0b119e2b119fa82d7aed9bf4e67"
     },
-    "code_metadata": "sha256:902dfe6cf58e1cc2e89f5169c5f18dd7f45b89d5bdfcdabd675b0cd0a31779b5",
-    "combined": "sha256:f27ebaa6cd466755d4356c1af99f8185e570081c6f0a25ba45ac7f5ab22b131d",
+    "code_metadata": "sha256:d59f12818980f8f0c2027d75608230372f1b2b0b140273626dce8ba7e490aa7d",
+    "combined": "sha256:bcc9ab9ccd0efa96fe54821efebbe222bd87c59e0e213cebf91357a8307d892b",
     "data": {
-      "digest": "sha256:a364f97cbe198c4aa74b272055d05ae498bd8b425e1ba1514125bb8d44a77ce7",
+      "digest": "sha256:33450f66bd08a7ff15a51b244f2ca9b19ff8495bdef3ab7cd215fb111e1cdd08",
       "n_files": 24
     },
-    "dataset_metadata": "sha256:10775c68556c549d8bfa82aa45edf6ce26e1e1ff29b8f05b3e71ecf125841f4e",
+    "dataset_metadata": "sha256:e4082635983f6fe0e338369b14876a4d0b5f055c474c9c8efb2156d43662d7c7",
     "method": "files",
     "n_files": 27,
     "subject_splits": "sha256:374779f95392ad46254c7fab3c03493433c1751f9b5082bccff8454c52662b0d"
   },
-  "extracted_at": "2026-12-08T15:44:23.452707",
+  "extracted_at": "2026-12-08T15:47:10.242674",
   "layout": {
     "code_metadata_columns": {
       "category": "List(String)",
@@ -398,10 +398,10 @@
       "mean": 66.168,
       "n": 21563,
       "quantiles": {
-        "p1": 20.5082,
+        "p1": 20.5083,
         "p25": 55.6099,
         "p5": 30.5732,
-        "p50": 70.5083,
+        "p50": 70.5084,
         "p75": 76.5577,
         "p95": 90.0,
         "p99": 90.0
@@ -412,9 +412,9 @@
       "mean": 130.4,
       "n": 21566,
       "quantiles": {
-        "p1": 6.0,
+        "p1": 6.04167,
         "p25": 7.5,
-        "p5": 6.0,
+        "p5": 6.04167,
         "p50": 14.5,
         "p75": 45.9049,
         "p95": 822.54,
@@ -423,32 +423,32 @@
       "std": 369.6
     },
     "measurements_per_day": {
-      "mean": 137.89,
+      "mean": 137.75,
       "n": 21566,
       "quantiles": {
-        "p1": 1.0926,
-        "p25": 33.0539,
-        "p5": 3.06193,
-        "p50": 80.89,
-        "p75": 166.868,
-        "p95": 479.249,
+        "p1": 1.09261,
+        "p25": 33.0214,
+        "p5": 3.06212,
+        "p50": 80.7701,
+        "p75": 166.767,
+        "p95": 478.92,
         "p99": 968.626
       },
-      "std": 180.95
+      "std": 180.83
     },
     "n_events": {
-      "mean": 368.2,
+      "mean": 370.0,
       "n": 21566,
       "quantiles": {
-        "p1": 30.0,
-        "p25": 106.0,
-        "p5": 52.0,
-        "p50": 206.0,
-        "p75": 394.0,
-        "p95": 1277.5,
-        "p99": 2788.85
+        "p1": 31.0,
+        "p25": 107.0,
+        "p5": 53.0,
+        "p50": 208.0,
+        "p75": 396.0,
+        "p95": 1278.75,
+        "p99": 2794.4
       },
-      "std": 550.1
+      "std": 550.4
     },
     "n_measurements": {
       "mean": 3180.0,
@@ -482,12 +482,12 @@
       "mean": 24241.0,
       "n": 21566,
       "quantiles": {
-        "p1": 7493.62,
+        "p1": 7493.67,
         "p25": 20368.0,
         "p5": 11196.8,
         "p50": 25756.6,
         "p75": 28392.3,
-        "p95": 33061.1,
+        "p95": 33061.2,
         "p99": 33148.5
       },
       "std": 5922.0
@@ -589,35 +589,35 @@
         "n_subjects": 54
       },
       "2017": {
-        "n_measurements": 61617598,
+        "n_measurements": 61617324,
         "n_subjects": 21565
       },
       "2018": {
-        "n_measurements": 2547616,
+        "n_measurements": 2547733,
         "n_subjects": 1678
       },
       "2019": {
-        "n_measurements": 1471672,
+        "n_measurements": 1471786,
         "n_subjects": 573
       },
       "2020": {
-        "n_measurements": 1068562,
+        "n_measurements": 1068505,
         "n_subjects": 400
       },
       "2021": {
-        "n_measurements": 774696,
+        "n_measurements": 774796,
         "n_subjects": 297
       },
       "2022": {
-        "n_measurements": 517732,
+        "n_measurements": 517710,
         "n_subjects": 207
       },
       "2023": {
-        "n_measurements": 266608,
+        "n_measurements": 266602,
         "n_subjects": 133
       },
       "2024": {
-        "n_measurements": 160048,
+        "n_measurements": 160076,
         "n_subjects": 77
       },
       "2025": {
