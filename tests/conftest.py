@@ -28,7 +28,7 @@ import pytest
 #   Case 101: patient 1, first admission.
 #   Case 102: patient 1, readmitted a year later; died 10 days after that admission.
 #   Case 201: patient 2, heart surgery; weight and height 0 (the missing-value placeholder).
-#   Case 301: patient 3.
+#   Case 301: patient 3, a case longer than 168 hours.
 #   Case 401: patient 4, non-canonical diagnosis code, no hospital stay length.
 CASE_DEFAULTS = {
     "OffsetAfterFirstAdmission": 0,
@@ -99,6 +99,9 @@ CASES = [
         "PatientID": 3,
         "Sex": 736,
         "AgeOnAdmission": 75,
+        "TimeOfStay": 864000,
+        "HospitalDischargeDay": 14,
+        "HospitalStayDays": 14,
         "ICD10Main": "E11.9",
         "ICD10MainText": "Synthetic diagnosis E11.9",
     },
@@ -148,8 +151,11 @@ D_REFERENCES = {
     3096: ("Synthetic heart surgery type", "Field", "", "", ""),
     3097: ("Synthetic precondition", "Field", "", "", ""),
     3111: ("Synthetic NYHA class", "Field", "", "", ""),
-    3120: ("Synthetic AKI stage", "Field", "", "", ""),
+    3113: ("Synthetic AKI stage, 168 h", "Field", "", "", ""),
+    3114: ("Synthetic AKI stage, 168 h, creatinine", "Field", "", "", ""),
+    3120: ("Synthetic derived field", "Field", "", "", ""),
     4001: ("Synthetic arterial line", "Device", "", "", ""),
+    3139: ("Synthetic SOFA score", "SignalFloat", "", "", ""),
     5001: ("Synthetic heart rate", "SignalFloat", "bpm", "", ""),
     # 708 is the DataID public sources name for heart rate; the config gives it a LOINC parent.
     708: ("Synthetic monitor heart rate", "SignalFloat", "/min", "", ""),
@@ -183,6 +189,11 @@ DATA_REF = [
     (2, 101, 3111, 2324),
     (3, 102, 3120, 3116),
     (4, 201, 3096, 2017),
+    # The AKI stage of the first 168 hours (3114: from creatinine only) of a case of 72 hours, and of
+    # one of 240 hours.
+    (5, 101, 3113, 3117),
+    (6, 101, 3114, 3116),
+    (7, 301, 3113, 3115),
 ]
 
 DATA_RANGE = [
@@ -198,6 +209,9 @@ DATA_FLOAT_H = [
     (3, 301, 5001, 7200, 70.0, 60),
     (4, 401, 5001, 3600, 85.0, 60),
     (5, 101, 708, 7200, 78.0, 60),
+    # SOFA, one row per day: the first at the ICU admission (ICUOffset 3600), the next a day later.
+    (6, 101, 3139, 3600, 7.0, 1),
+    (7, 101, 3139, 90000, 4.0, 1),
 ]
 
 TABLES = {
