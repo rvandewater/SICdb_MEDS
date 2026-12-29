@@ -658,6 +658,16 @@ data_ref:
       _origin: '("2017-07-02"::?"%Y-%m-%d")::datetime'
       _adm: "$_origin - (-$OffsetAfterFirstAdmission)::seconds"
       _dis: "$_adm - (-$TimeOfStay)::seconds"
+      # When a derived field is known. The KDIGO stage of acute kidney injury (3113 KDIGO_AKI_168, and
+      # 3114 KDIGO_AKI_168_OC, from creatinine only) is the stage "in the first 168 hours of stay"
+      # (PhysioNet release notes, 1.0.6). SICdb's own script (nrodemund/sicdb,
+      # `Scripts/KDIGO/kdigo.py`) takes every value with Offset below 168 h, counted from the CASE
+      # admission, also those after the case has closed, so the stage is known at the case admission +
+      # 168 h, however long the case is. At the case close, a shorter case showed the creatinine of the
+      # days after it. The script does not write 3114, but on the full 1.0.8 release (aggregates only)
+      # its creatinine rules, over the same 168 hours and with the values after the close, reproduce it
+      # for nearly every case.
+      _derived_t: "$_adm - (-168 * 3600)::seconds if $FieldID == 3113 or $FieldID == 3114 else $_dis"
       # 738/740 are the YesNoUnknown pair; 3115..3118 are KDIGO AKI stages 0..3; 2323/2324/
       # 2328/2327 are NYHA I..IV. Rendered as their d_references ReferenceValue text. These
       # eleven are every RefID the table uses; the field id always prefixes the code, so the
@@ -691,10 +701,11 @@ data_ref:
         description: $ReferenceValue
   # Everything else is derived from the stay itself -- the interventions performed, whether
   # SARS-CoV-2 pneumonia was present, and the 168-hour KDIGO AKI stage. Dating these to the
-  # admission would leak an outcome, so they are stamped at the case close.
+  # admission would leak an outcome, so they are stamped at the case close, and the AKI stage at the
+  # end of its 168 hours (`_derived_t`).
   derived:
     code: 'f"CASE_ATTR//{$FieldID}//{$_val}" if $_bucket == "DERIVED"'
-    time: $_dis
+    time: $_derived_t
     icustay_id: $CaseID
     _metadata:
       d_references:

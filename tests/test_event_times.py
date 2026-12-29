@@ -116,3 +116,23 @@ def test_daily_sofa_is_at_the_end_of_its_day(events: pl.DataFrame):
     case = events.filter(pl.col("icustay_id") == 101)
     icu_admission = case.filter(pl.col("code") == "ICU_ADMISSION")["time"].item()
     assert sofa["time"][0] - icu_admission == timedelta(hours=24)
+
+
+def test_aki_stage_is_at_the_end_of_its_168_hours(events: pl.DataFrame):
+    """The KDIGO stage covers the first 168 hours after the case admission, also those after the case has
+    closed, so it is stamped at their end: after the close of a shorter case and before that of a longer
+    one. The other derived fields stay at the case close."""
+    origin = datetime(2017, 7, 2)
+    attrs = events.filter(pl.col("code").str.starts_with("CASE_ATTR//"))
+    times = {(r["icustay_id"], r["code"]): r["time"] for r in attrs.to_dicts()}
+    window_end = origin + timedelta(hours=168)
+    assert times[101, "CASE_ATTR//3113//2"] == window_end
+    assert times[101, "CASE_ATTR//3114//1"] == window_end
+    assert times[301, "CASE_ATTR//3113//0"] == window_end
+    close = dict(
+        events.filter(pl.col("code").str.starts_with("DISCHARGE//"))
+        .select("icustay_id", "time")
+        .iter_rows()
+    )
+    assert close[101] < window_end < close[301]
+    assert times[102, "CASE_ATTR//3120//1"] == close[102]
