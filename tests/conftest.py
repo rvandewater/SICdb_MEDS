@@ -150,6 +150,7 @@ D_REFERENCES = {
     3111: ("Synthetic NYHA class", "Field", "", "", ""),
     3120: ("Synthetic AKI stage", "Field", "", "", ""),
     4001: ("Synthetic arterial line", "Device", "", "", ""),
+    3139: ("Synthetic SOFA score", "SignalFloat", "", "", ""),
     5001: ("Synthetic heart rate", "SignalFloat", "bpm", "", ""),
     # 708 is the DataID public sources name for heart rate; the config gives it a LOINC parent.
     708: ("Synthetic monitor heart rate", "SignalFloat", "/min", "", ""),
@@ -198,6 +199,9 @@ DATA_FLOAT_H = [
     (3, 301, 5001, 7200, 70.0, 60),
     (4, 401, 5001, 3600, 85.0, 60),
     (5, 101, 708, 7200, 78.0, 60),
+    # SOFA, one row per day: the first at the ICU admission (ICUOffset 3600), the next a day later.
+    (6, 101, 3139, 3600, 7.0, 1),
+    (7, 101, 3139, 90000, 4.0, 1),
 ]
 
 TABLES = {

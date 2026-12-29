@@ -372,6 +372,16 @@ process.
     `measurements_per_day` (median 80.89 → 80.77) move with it; 274 measurements cross a year boundary
     in `time.by_year`.
 
+- **The daily SOFA score, `VITAL//3139`, is placed at the end of the 24 hours it sums up, `Offset` + 24 h.**
+    SICdb stores the score in `data_float_h`, so it was placed like an hourly value, but it is a daily one: the
+    first row is at the ICU admission and the next ones follow every 24 hours. SICdb's documentation does not say
+    which day a row covers; an aggregate check on the 1.0.8 release shows that the laboratory values and
+    norepinephrine of the 24 hours after `Offset` fit the score, and those of the 24 hours before do not. Near the
+    start of its day, the score told a prediction made on that day the patient's worst values of the hours to come.
+    SICdb also has rows for days after the case has closed; they are kept, so the last ones now stand later. Codes,
+    values and rows are unchanged; only the time moves. To migrate, rebuild; a window that covers the first 24 hours
+    of the ICU stay now holds the score of that day only if it includes its end.
+
 - **`MEDICATION_RATE//…` is in the amount's unit per minute, not in the amount's unit.** The code
     carries `medication.AmountPerMinute`, which SICdb's
     [Medication page](https://www.sicdb.com/Documentation/Medication_Data) defines as the "Dosage per

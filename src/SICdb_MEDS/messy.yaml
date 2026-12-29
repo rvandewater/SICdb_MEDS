@@ -761,8 +761,17 @@ data_range:
 # the amount `medication` delivers in [Offset, Offset + 1 h) on 100% of rows (the hour before or
 # after: 40-70%). At Offset, a prediction made during the hour would see up to 59 minutes of its
 # future, as an infusion's Amount would at its START. A row with a single value (cnt 1: the NRS
-# and RASS scores, SOFA, sparse signals) does not say at which minute of its hour it was charted,
+# and RASS scores, sparse signals) does not say at which minute of its hour it was charted,
 # so the end of the hour is also the first time it is surely known.
+#
+# SOFA (DataID 3139, "Added SOFA Score" in SICdb 1.0.7) is the exception: it is a daily score, not an
+# hourly one, and SICdb's documentation does not say which 24 hours a row covers. The full 1.0.8
+# release does (aggregates only): the first row of a case is at its ICU admission and the next ones
+# follow every 24 hours, and the platelets, bilirubin, creatinine and norepinephrine of the 24 hours
+# that START at Offset fit the score, while those of the 24 hours before Offset often give more points
+# than the whole score. It is therefore stamped at the end of its day, `Offset + 86400`; at the end of
+# its first hour it showed the worst values of the 23 hours to come. SICdb has rows for days after the
+# case has closed as well; they are kept.
 #
 # The `rawdata` blob is deliberately not read here. It is a hex-encoded stream of 60 IEEE-754
 # floats per row -- the minute-resolution signal -- and unpacking it is a binary decode that
@@ -778,8 +787,10 @@ data_float_h:
         cols: [PatientID, OffsetAfterFirstAdmission]
     cols:
       _origin: '("2017-07-02"::?"%Y-%m-%d")::datetime'
-      # The end of the hour the row aggregates (see above).
-      _tend: "$_origin - (-($OffsetAfterFirstAdmission + $Offset + 3600))::seconds"
+      # The length in seconds of the period the row sums up, a day for SOFA and an hour for the rest,
+      # and the end of that period (see above).
+      _period: "86400 if $DataID == 3139 else 3600"
+      _tend: "$_origin - (-($OffsetAfterFirstAdmission + $Offset + $_period))::seconds"
   # None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are
   # added here, for the twelve DataIDs that a public source names (see `parent_codes`).
   vital:
